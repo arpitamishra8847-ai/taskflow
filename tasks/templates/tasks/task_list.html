@@ -1,0 +1,14 @@
+<h1>TaskFlow</h1>
+<a href="{% url 'task_add' %}">+ Add task</a>
+<ul>
+  {% for task in object_list %}
+    <li>
+      {% if task.completed %}✅{% else %}⬜{% endif %}
+      {{ task.title }}
+      <a href="{% url 'task_edit' task.pk %}">Edit</a>
+      <a href="{% url 'task_delete' task.pk %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No tasks yet.</li>
+  {% endfor %}
+</ul>
